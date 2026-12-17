@@ -2,6 +2,10 @@
 
 A small Russian-language, mobile-friendly quiz app for numbered study notes. No server, API key, account, build step, or custom domain is needed. PDF.js is loaded from a version-pinned public CDN when opening a PDF. The document is read in the browser; generated cards and progress are stored in localStorage. Avoid uploading sensitive materials on shared devices; clear the site's local storage to delete saved progress.
 
+## Desktop app (native AI)
+
+For faster local generation without browser WebGPU, see [Recall Desktop](desktop/README.md). Install Ollama once; the desktop app uses the native Qwen runtime. The Windows portable build is available from the desktop GitHub Actions workflow once a build succeeds.
+
 ## Default AI quiz mode
 
 After importing a deck, choose **Создать AI-тест**. Qwen 2.5 3B (default) and 1.5B run through WebLLM 0.2.79 in a same-origin web worker with WebGPU. Runtime and quantized weights download from public CDNs/model repositories; the browser can cache them. Initial downloads are approximately 1–2 GB or more, and available GPU memory and browser support determine compatibility. No API keys, remote inference, accounts, or paid backend are used.
