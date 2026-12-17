@@ -1,0 +1,54 @@
+{
+  "name": "recall-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local AI study quizzes",
+  "author": "Recall",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare": "node prepare.cjs",
+    "start": "node prepare.cjs && electron .",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check prepare.cjs && node prepare.cjs",
+    "dist": "node prepare.cjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.15.6",
+    "pdfjs-dist": "4.10.38"
+  },
+  "build": {
+    "appId": "site.akhan.recall",
+    "productName": "Recall",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Recall-Windows-x64.exe",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "Recall-macOS-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
