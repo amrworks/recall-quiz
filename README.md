@@ -2,6 +2,14 @@
 
 A small Russian-language, mobile-friendly quiz app for numbered study notes. No server, API key, account, build step, or custom domain is needed. PDF.js is loaded from a version-pinned public CDN when opening a PDF. The document is read in the browser; generated cards and progress are stored in localStorage. Avoid uploading sensitive materials on shared devices; clear the site's local storage to delete saved progress.
 
+## Optional local AI
+
+After importing a deck, use **Улучшить выбранный раздел**. Qwen 2.5 1.5B (default) and 3B run through WebLLM 0.2.79 in a same-origin web worker with WebGPU. Runtime and quantized weights download from public CDNs/model repositories; the browser can cache them. Initial downloads are approximately 1–2 GB or more, and available GPU memory and browser support determine compatibility. No API keys, remote inference, accounts, or paid backend are used.
+
+AI refines one question per source card in small batches, preserving structured answer keys. For unstructured fallback cards it can select a verbatim excerpt from the source. Invalid outputs retain the original card, and images/very long entries remain in ordinary mode. Generated alternatives and explanations are suggestions, not verified facts. The original questions can be restored for the selected topic, and stopping the worker keeps completed improvements. JSON exports preserve enhanced cards and original versions. Without WebGPU, ordinary quiz mode remains available.
+
+Verified JavaScript syntax and local validation for unchanged structured answers, answer leakage, duplicate distractors and source excerpt handling. Full WebGPU model loading and inference on a real device have not yet been verified.
+
 ## GitHub Pages
 
 1. Create a public repository named `recall-quiz`.
