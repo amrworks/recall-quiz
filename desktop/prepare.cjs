@@ -16,6 +16,7 @@ p("aiWorker=new Worker('./ai-worker.js',{type:'module'});","aiWorker={terminate:
 p("m=>aiProgress(m.progress,'Загрузка и подготовка модели… '+Math.round((m.progress||0)*100)+'%'),180000","m=>aiProgress(m.progress,m.text||'Подготовка модели…'),3600000");
 p("for(let i=0;i<cards.length&&!aiCancelled;i++){\n   const batch=cards.slice(i,i+1);","for(let i=0;i<cards.length&&!aiCancelled;){\n   const batch=cards.slice(i,i+4);i+=batch.length;");
 p("aiMessages(batch,true)","aiMessages([c],true)");
+p('Составь один самостоятельный вопрос на языке источника, заканчивающийся ?.','Для КАЖДОГО id из входного массива составь ровно один самостоятельный вопрос на языке источника, заканчивающийся ?. Верни столько элементов, сколько входных записей, сохраняя id.');
 h=h.replaceAll(",null,180000)",",null,900000)");
 p("if(!window.recallNative&&!aiBusy)$('aiStatus').textContent='WebGPU недоступен. Выбери быстрый режим самопроверки или открой Chrome / Edge на совместимом компьютере.';","if(!window.recallNative&&!aiBusy)$('aiStatus').textContent='Локальный модуль недоступен. Запусти Recall Desktop.';");
 block('function aiRequest(kind,payload,onProgress,timeout){','function aiParse(raw){',`function aiRequest(kind,payload,onProgress,timeout){
